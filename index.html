@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Escape 2D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="hud" class="hud hidden">
+        <div class="hud-inner">
+            <div class="hud-character">
+                <div id="hud-avatar" class="hud-avatar"></div>
+                <span id="hud-name" class="hud-name"></span>
+            </div>
+            <div class="hud-letters" id="hud-letters"></div>
+            <div class="hud-timer" id="hud-timer-wrap">
+                <span class="hud-timer-icon">⏱</span>
+                <span id="hud-timer" class="hud-timer-text">00:00</span>
+            </div>
+            <div class="hud-level">
+                <span class="hud-level-label">LEVEL</span>
+                <span id="hud-level-num" class="hud-level-num">1</span>
+                <span class="hud-level-total">/10</span>
+            </div>
+        </div>
+    </header>
+    <main id="game-container" class="game-container">
+        <section id="screen-title" class="screen active">
+            <div class="screen-bg title-bg"></div>
+            <div class="particles" id="title-particles"></div>
+            <div class="screen-content">
+                <div class="title-logo">
+                    <h1 class="title-text"><span class="title-tech">TECH</span><span class="title-escape">ESCAPE</span>
+                    </h1>
+                    <div class="title-tagline">2D ESCAPE ROOM CHALLENGE</div>
+                </div>
+                <p class="title-desc">Solve 10 tech puzzles &bull; Collect 10 letters &bull; Escape the room</p>
+                <button id="btn-start" class="btn btn-primary pulse-glow"><span>START GAME</span></button>
+            </div>
+        </section>
+        <section id="screen-register" class="screen">
+            <div class="screen-bg select-bg"></div>
+            <div class="screen-content">
+                <h2 class="section-title">Player Registration</h2>
+                <p class="section-subtitle">Enter your details to begin the escape</p>
+                <div class="register-form">
+                    <div class="register-field">
+                        <label for="player-name" class="register-label">Player Name</label>
+                        <input type="text" id="player-name" class="register-input" placeholder="Enter your name"
+                            autocomplete="off" maxlength="30">
+                    </div>
+                    <div class="register-field">
+                        <label for="student-id" class="register-label">Student ID</label>
+                        <input type="text" id="student-id" class="register-input" placeholder="Enter your Student ID"
+                            autocomplete="off" maxlength="20">
+                    </div>
+                    <div id="register-error" class="register-error" style="display:none;"></div>
+                    <button id="btn-register" class="btn btn-primary pulse-glow"><span>PROCEED</span></button>
+                </div>
+            </div>
+        </section>
+        <section id="screen-select" class="screen">
+            <div class="screen-bg select-bg"></div>
+            <div class="screen-content">
+                <h2 class="section-title">Choose Your Character</h2>
+                <p class="section-subtitle">Each adventurer brings their own style to the escape</p>
+                <div id="character-grid" class="character-grid"></div>
+                <button id="btn-play" class="btn btn-primary pulse-glow" disabled><span>BEGIN ESCAPE</span></button>
+            </div>
+        </section>
+        <section id="screen-level-1" class="screen level-screen" data-level="1">
+            <div class="screen-bg level-bg level-1-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l1">LEVEL 1</div>
+                    <h2 class="level-title">Binary Cipher Room</h2>
+                    <p class="level-hint">Toggle the binary switches to form the correct ASCII value</p>
+                </div>
+                <div class="level-content" id="level-1-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-2" class="screen level-screen" data-level="2">
+            <div class="screen-bg level-bg level-2-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l2">LEVEL 2</div>
+                    <h2 class="level-title">Circuit Board Maze</h2>
+                    <p class="level-hint">Rotate the tiles to connect power to the output</p>
+                </div>
+                <div class="level-content" id="level-2-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-3" class="screen level-screen" data-level="3">
+            <div class="screen-bg level-bg level-3-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l3">LEVEL 3</div>
+                    <h2 class="level-title">Memory Matrix</h2>
+                    <p class="level-hint">Watch the pattern, then recreate it from memory</p>
+                </div>
+                <div class="level-content" id="level-3-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-4" class="screen level-screen" data-level="4">
+            <div class="screen-bg level-bg level-4-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l4">LEVEL 4</div>
+                    <h2 class="level-title">Logic Gate Puzzle</h2>
+                    <p class="level-hint">Set the inputs to produce the correct outputs</p>
+                </div>
+                <div class="level-content" id="level-4-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-5" class="screen level-screen" data-level="5">
+            <div class="screen-bg level-bg level-5-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l5">LEVEL 5</div>
+                    <h2 class="level-title">Code Breaker</h2>
+                    <p class="level-hint">Drag the code blocks into the correct order</p>
+                </div>
+                <div class="level-content" id="level-5-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-6" class="screen level-screen" data-level="6">
+            <div class="screen-bg level-bg level-6-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l6">LEVEL 6</div>
+                    <h2 class="level-title">Final Decryption</h2>
+                    <p class="level-hint">Crack the Caesar cipher to unlock the final letter</p>
+                </div>
+                <div class="level-content" id="level-6-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-7" class="screen level-screen" data-level="7">
+            <div class="screen-bg level-bg level-7-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l7">LEVEL 7</div>
+                    <h2 class="level-title">Advanced Binary</h2>
+                    <p class="level-hint">Decode hexadecimal and binary together</p>
+                </div>
+                <div class="level-content" id="level-7-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-8" class="screen level-screen" data-level="8">
+            <div class="screen-bg level-bg level-8-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l8">LEVEL 8</div>
+                    <h2 class="level-title">Advanced Circuit</h2>
+                    <p class="level-hint">A bigger, more complex circuit awaits</p>
+                </div>
+                <div class="level-content" id="level-8-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-9" class="screen level-screen" data-level="9">
+            <div class="screen-bg level-bg level-9-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l9">LEVEL 9</div>
+                    <h2 class="level-title">Advanced Memory</h2>
+                    <p class="level-hint">Can you remember the bigger patterns?</p>
+                </div>
+                <div class="level-content" id="level-9-content"></div>
+            </div>
+        </section>
+        <section id="screen-level-10" class="screen level-screen" data-level="10">
+            <div class="screen-bg level-bg level-10-bg"></div>
+            <div class="screen-content">
+                <div class="level-header">
+                    <div class="level-badge badge-l10">LEVEL 10</div>
+                    <h2 class="level-title">Advanced Code Breaker</h2>
+                    <p class="level-hint">Fix the most corrupted program yet</p>
+                </div>
+                <div class="level-content" id="level-10-content"></div>
+            </div>
+        </section>
+        <section id="screen-victory" class="screen">
+            <div class="screen-bg victory-bg"></div>
+            <div class="particles" id="victory-particles"></div>
+            <div class="screen-content">
+                <div id="victory-content" class="victory-content"></div>
+            </div>
+        </section>
+    </main>
+    <div id="notification" class="notification hidden">
+        <div class="notification-icon" id="notification-icon">🔓</div>
+        <div class="notification-body">
+            <div id="notification-title" class="notification-title"></div>
+            <div id="notification-desc" class="notification-desc"></div>
+        </div>
+    </div>
+    <div id="letter-reveal" class="letter-reveal hidden">
+        <div class="letter-reveal-backdrop"></div>
+        <div class="letter-reveal-content">
+            <div class="letter-reveal-label">LETTER FOUND!</div>
+            <div id="letter-reveal-char" class="letter-reveal-char"></div>
+            <div class="letter-reveal-hint">Added to your collection</div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/levels/level1.js"></script>
+    <script src="js/levels/level2.js"></script>
+    <script src="js/levels/level3.js"></script>
+    <script src="js/levels/level4.js"></script>
+    <script src="js/levels/level5.js"></script>
+    <script src="js/levels/level6.js"></script>
+    <script src="js/levels/level7.js"></script>
+    <script src="js/levels/level8.js"></script>
+    <script src="js/levels/level9.js"></script>
+    <script src="js/levels/level10.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
